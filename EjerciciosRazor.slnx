@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Programa1_IMC/Programa1_IMC.csproj" />
+  <Project Path="Programa2_Caesar/Programa2_Caesar.csproj" />
+  <Project Path="Programa3_Binomio/Programa3_Binomio.csproj" />
+  <Project Path="Programa4_Arreglos/Programa4_Arreglos.csproj" />
+</Solution>

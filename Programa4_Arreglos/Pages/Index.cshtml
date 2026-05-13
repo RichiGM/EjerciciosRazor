@@ -1,0 +1,49 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Arreglos Aleatorios";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Análisis de Arreglo Aleatorio</h2>
+
+    <form method="post">
+        <button type="submit" class="btn btn-primary mb-4">Generar nuevo arreglo</button>
+    </form>
+
+    @if (Model.Numeros.Length > 0)
+    {
+        <h5>Arreglo Original:</h5>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            @foreach (var n in Model.Numeros)
+            {
+                <span class="badge bg-secondary fs-6">@n</span>
+            }
+        </div>
+
+        <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Suma:</strong> @Model.Suma</li>
+            <li class="list-group-item"><strong>Promedio:</strong> @Model.Promedio.ToString("F2")</li>
+        </ul>
+
+        <h5>Arreglo Ordenado:</h5>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            @for (int i = 0; i < Model.Ordenado.Length; i++)
+            {
+                bool esMediana = (i == Model.IdxMediana1 || i == Model.IdxMediana2);
+                <span class="badge fs-6 @(esMediana ? "bg-danger" : "bg-primary")">
+                    @Model.Ordenado[i]
+                </span>
+            }
+        </div>
+
+        <ul class="list-group">
+            <li class="list-group-item">
+                <strong>Moda:</strong> @string.Join(", ", Model.Modas)
+            </li>
+            <li class="list-group-item">
+                <strong>Mediana:</strong> @Model.Mediana.ToString("F2")
+            </li>
+        </ul>
+    }
+</div>

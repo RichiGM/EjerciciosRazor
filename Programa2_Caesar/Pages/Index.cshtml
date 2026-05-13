@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cifrado César";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Cifrado César</h2>
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Mensaje:</label>
+            <textarea name="Mensaje" class="form-control" rows="3" required>@Model.Mensaje</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Desplazamiento (n):</label>
+            <input type="number" name="N" class="form-control"
+                   value="@Model.N" min="1" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Operación:</label>
+            <div>
+                <input type="radio" name="Operacion" value="cifrar"
+                @(Model.Operacion == "cifrar" ? "checked" : "") /> Cifrar &nbsp;
+                <input type="radio" name="Operacion" value="descifrar"
+                @(Model.Operacion == "descifrar" ? "checked" : "") /> Descifrar
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Procesar</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Resultado))
+    {
+        <div class="mt-4 p-3 border rounded alert alert-info">
+            <h5>Resultado (@Model.Operacion):</h5>
+            <p class="fs-5">@Model.Resultado</p>
+        </div>
+    }
+</div>

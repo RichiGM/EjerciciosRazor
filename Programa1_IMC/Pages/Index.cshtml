@@ -1,0 +1,35 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Calculadora IMC";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Calculadora de Índice de Masa Corporal (IMC)</h2>
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Peso (kg):</label>
+            <input type="number" step="0.1" name="Peso" class="form-control"
+                   value="@Model.Peso" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Altura (m):</label>
+            <input type="number" step="0.01" name="Altura" class="form-control"
+                   value="@Model.Altura" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Calcular IMC</button>
+    </form>
+
+    @if (Model.Calculado)
+    {
+        <div class="mt-4 p-3 border rounded">
+            <h4>Resultado</h4>
+            <p><strong>IMC:</strong> @Model.IMC.ToString("F2")</p>
+            <p><strong>Clasificación:</strong> @Model.Clasificacion</p>
+            <div class="alert @Model.AlertaClase mt-2">
+                @Model.Recomendacion
+            </div>
+        </div>
+    }
+</div>
